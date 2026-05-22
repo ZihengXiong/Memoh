@@ -1189,20 +1189,10 @@ export const useChatStore = defineStore('chat', () => {
 
       const visible = await fetchSessions(bid)
       sessions.value = visible
-      if (!visible.length) {
-        messageEventsSince = ''
-        sessionId.value = null
-        replaceMessages([])
-        hasMoreOlder.value = false
-      } else {
-        const activeSessionId = sessionId.value && visible.some(session => session.id === sessionId.value)
-          ? sessionId.value
-          : (visible.find((s) => s.type === 'chat' || s.type === 'discuss')?.id ?? visible[0]!.id)
-        sessionId.value = activeSessionId
-        if (!restoreCachedMessages(bid, activeSessionId)) {
-          await loadMessages(bid, activeSessionId)
-        }
-      }
+      messageEventsSince = ''
+      sessionId.value = null
+      replaceMessages([])
+      hasMoreOlder.value = false
 
       startWebSocket(bid)
       startMessageEvents(bid)

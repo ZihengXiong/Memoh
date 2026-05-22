@@ -15,7 +15,7 @@
     </div>
 
     <template v-else>
-      <section class="flex-1 relative w-full px-3 sm:px-5 lg:px-8">
+      <section class="flex-1 relative w-full bg-background px-3 sm:px-5 lg:px-8">
         <section class="absolute inset-0">
           <ScrollArea
           
@@ -23,7 +23,7 @@
             :class="`${transitionScroll?'opacity-100':'opacity-0'} h-full`"
           >
             <div            
-              class="w-full max-w-4xl mx-auto px-10 pt-6 pb-6 space-y-6"
+              class="w-full max-w-4xl mx-auto px-8 pt-6 pb-6 space-y-5"
             >
               <div
                 ref="loadMoreSentinel"
@@ -94,7 +94,7 @@
 
       <div
         v-if="!activeChatReadOnly"
-        class="px-3 sm:px-5 lg:px-8 py-2.5"
+        class="bg-background/95 px-3 py-3 backdrop-blur sm:px-5 lg:px-8"
       >
         <div class="w-full max-w-4xl mx-auto">
           <div
@@ -137,10 +137,10 @@
               <CircleAlert class="mt-0.5 size-3.5 shrink-0" />
               <span class="min-w-0 break-words">{{ composerError }}</span>
             </div>
-            <InputGroup class="bg-transparent overflow-hidden shadow-none! ring-0! border-border!">
+            <InputGroup class="overflow-hidden rounded-lg! border-border! bg-card shadow-sm! ring-0!">
               <InputGroupTextarea
                 v-model="inputText"
-                class="min-h-14 max-h-14 text-xs resize-none break-all!"
+                class="min-h-20 max-h-32 resize-none break-all! px-3 py-2 text-sm"
                 :placeholder="activeChatReadOnly ? $t('chat.readonlyHint') : $t('chat.inputPlaceholder')"
                 :disabled="!currentBotId || activeChatReadOnly"
                 style="scrollbar-width: none;"

@@ -6,6 +6,7 @@
     >
       <div class="ml-auto flex items-center gap-1 [-webkit-app-region:no-drag]">
         <Button
+          v-if="showBotList"
           variant="ghost"
           size="icon"
           class="size-6 text-muted-foreground hover:text-foreground shrink-0"
@@ -37,7 +38,10 @@
             <PanelLeftOpen class="size-3.5 hidden group-data-[collapsible=icon]:block" />
           </Button>
           
-          <div class="ml-auto mr-1.5 group-data-[collapsible=icon]:hidden">
+          <div
+            v-if="showBotList"
+            class="ml-auto mr-1.5 group-data-[collapsible=icon]:hidden"
+          >
             <Button
               variant="ghost"
               size="icon"
@@ -52,7 +56,10 @@
       </SidebarHeader>
 
       <SidebarContent class="@container/bots">
-        <SidebarGroup class="px-2 py-0">
+        <SidebarGroup
+          v-if="showBotList"
+          class="px-2 py-0"
+        >
           <SidebarGroupContent>
             <SidebarMenu class="gap-1">
               <SidebarMenuItem
@@ -82,8 +89,24 @@
       </SidebarContent>
 
       <SidebarFooter class="relative border-0 px-2 pb-3.5 pt-2.5">
-        <div class="pointer-events-none absolute -top-30 left-0 h-38.25 w-full bg-linear-to-t from-(--sidebar-background) from-18% to-transparent z-10 group-data-[collapsible=icon]:hidden" />
+        <div
+          v-if="showBotList"
+          class="pointer-events-none absolute -top-30 left-0 h-38.25 w-full bg-linear-to-t from-(--sidebar-background) from-18% to-transparent z-10 group-data-[collapsible=icon]:hidden"
+        />
         <SidebarMenu class="gap-2.5">
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              tooltip="AgentHub"
+              class="h-9 px-2.5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+              :is-active="isAgentHubActive"
+              @click="router.push({ name: 'agent-hub' })"
+            >
+              <Network
+                class="size-3.5"
+              />
+              <span class="text-xs font-medium group-data-[collapsible=icon]:hidden">AgentHub</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               :tooltip="t('sidebar.settings')"
@@ -126,10 +149,11 @@ import {
   SidebarRail,
   useSidebar,
 } from '@memohai/ui'
-import { Plus, LoaderCircle, Settings, PanelLeftClose, PanelLeftOpen } from 'lucide-vue-next'
+import { Plus, LoaderCircle, Settings, PanelLeftClose, PanelLeftOpen, Network } from 'lucide-vue-next'
 import BotItem from './bot-item.vue'
 import { usePinnedBots } from '@/composables/usePinnedBots'
 import { DesktopShellKey } from '@/lib/desktop-shell'
+import { visibleBots } from '@/utils/bots'
 
 const router = useRouter()
 const route = useRoute()
@@ -139,7 +163,9 @@ const topInset = inject(DesktopShellKey, false)
 const { sortBots } = usePinnedBots()
 
 const { data: botData, isLoading } = useQuery(getBotsQuery())
-const bots = computed<BotsBot[]>(() => sortBots(botData.value?.items ?? []))
+const bots = computed<BotsBot[]>(() => sortBots(visibleBots(botData.value?.items ?? [])))
 
 const isSettingsActive = computed(() => route.path.startsWith('/settings'))
+const isAgentHubActive = computed(() => route.name === 'home' || route.name === 'agent-hub')
+const showBotList = computed(() => route.name === 'chat')
 </script>

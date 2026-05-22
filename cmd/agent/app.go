@@ -40,6 +40,7 @@ import (
 	"github.com/memohai/memoh/internal/channel/adapters/wechatoa"
 	"github.com/memohai/memoh/internal/channel/adapters/wecom"
 	"github.com/memohai/memoh/internal/channel/adapters/weixin"
+	"github.com/memohai/memoh/internal/channel/adapters/whatsapp"
 	"github.com/memohai/memoh/internal/channel/identities"
 	"github.com/memohai/memoh/internal/channel/inbound"
 	"github.com/memohai/memoh/internal/channel/route"
@@ -406,7 +407,7 @@ func provideChatResolver(log *slog.Logger, a *agentpkg.Agent, modelsService *mod
 	return resolver
 }
 
-func provideChannelRegistry(log *slog.Logger, hub *local.RouteHub, mediaService *media.Service) *channel.Registry {
+func provideChannelRegistry(log *slog.Logger, hub *local.RouteHub, mediaService *media.Service, cfg config.Config) *channel.Registry {
 	registry := channel.NewRegistry()
 
 	tgAdapter := telegram.NewTelegramAdapter(log)
@@ -442,6 +443,7 @@ func provideChannelRegistry(log *slog.Logger, hub *local.RouteHub, mediaService 
 	weixinAdapter := weixin.NewWeixinAdapter(log)
 	weixinAdapter.SetAssetOpener(mediaService)
 	registry.MustRegister(weixinAdapter)
+	registry.MustRegister(whatsapp.NewWhatsAppAdapter(log, cfg.Workspace.DataRoot))
 	registry.MustRegister(local.NewWebAdapter(hub))
 	registry.MustRegister(misskey.NewMisskeyAdapter(log))
 
@@ -544,6 +546,18 @@ func provideChannelManager(log *slog.Logger, registry *channel.Registry, channel
 
 func provideChannelLifecycleService(channelStore *channel.Store, channelManager *channel.Manager) *channel.Lifecycle {
 	return channel.NewLifecycle(channelStore, channelManager)
+}
+
+// wireWhatsAppLifecycle injects the channel lifecycle into the WhatsApp adapter
+// so it can disable the channel config when WhatsApp pushes a LoggedOut event.
+func wireWhatsAppLifecycle(registry *channel.Registry, lifecycle *channel.Lifecycle) {
+	adapter, ok := registry.Get(whatsapp.Type)
+	if !ok {
+		return
+	}
+	if wa, ok := adapter.(*whatsapp.WhatsAppAdapter); ok {
+		wa.SetLifecycle(lifecycle)
+	}
 }
 
 func provideContainerdHandler(log *slog.Logger, manager *workspace.Manager, cfg config.Config, rc *boot.RuntimeConfig, botService *bots.Service, accountService *accounts.Service, policyService *policy.Service) *handlers.ContainerdHandler {

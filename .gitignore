@@ -90,6 +90,8 @@ Thumbs.db
 *.temp
 .cache/
 tmp/
+backups/
+.codex-demo/
 
 # compiled files
 /memoh

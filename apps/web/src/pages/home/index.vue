@@ -1,20 +1,18 @@
 <template>
   <div class="flex h-full overflow-hidden">
     <template v-if="currentBotId">
-      <ChatSidebar ref="sidebarRef" />
       <ChatWorkspace />
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, provide, nextTick } from 'vue'
+import { watch, provide, nextTick } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
 import { useChatStore } from '@/store/chat-list'
 import { useWorkspaceTabsStore } from '@/store/workspace-tabs'
 import { openInFileManagerKey } from './composables/useFileManagerProvider'
-import ChatSidebar from './components/chat-sidebar.vue'
 import ChatWorkspace from './components/chat-workspace.vue'
 
 const route = useRoute()
@@ -22,8 +20,6 @@ const router = useRouter()
 const chatStore = useChatStore()
 const workspaceTabs = useWorkspaceTabsStore()
 const { currentBotId } = storeToRefs(chatStore)
-
-const sidebarRef = ref<InstanceType<typeof ChatSidebar> | null>(null)
 
 const FILE_MANAGER_ROOT = '/data'
 
@@ -40,19 +36,20 @@ function normalizeFileManagerPath(path: string): string {
   return `${FILE_MANAGER_ROOT}/${trimmedPath}`
 }
 
-provide(openInFileManagerKey, (path: string, isDir = false) => {
+provide(openInFileManagerKey, (path: string, _isDir = false) => {
   const normalizedPath = normalizeFileManagerPath(path)
-  if (isDir) {
-    void nextTick(() => sidebarRef.value?.openFilesAt(normalizedPath))
-  } else {
-    workspaceTabs.openFile(normalizedPath)
-  }
+  workspaceTabs.openFile(normalizedPath)
 })
+
+function openFreshBotWorkspace(botId: string) {
+  workspaceTabs.resetBot(botId)
+  workspaceTabs.openDraft()
+}
 
 const urlBotId = ((route.params.botId as string) ?? '').trim()
 
 if (urlBotId) {
-  void chatStore.selectBot(urlBotId)
+  void chatStore.selectBot(urlBotId).then(() => nextTick(() => openFreshBotWorkspace(urlBotId)))
 }
 
 let suppressUrlSync = false
@@ -61,6 +58,9 @@ watch(currentBotId, (newBotId) => {
   if (suppressUrlSync) return
   const urlBot = ((route.params.botId as string) ?? '').trim()
   const storeBot = (newBotId ?? '').trim()
+  if (storeBot) {
+    void nextTick(() => openFreshBotWorkspace(storeBot))
+  }
   if (storeBot === urlBot) return
   if (storeBot) {
     void router.replace({
@@ -82,6 +82,8 @@ watch(
     suppressUrlSync = true
     try {
       await chatStore.selectBot(urlBot)
+      await nextTick()
+      openFreshBotWorkspace(urlBot)
     } finally {
       suppressUrlSync = false
     }

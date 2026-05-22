@@ -415,6 +415,7 @@ func (m *Manager) sendWithConfig(ctx context.Context, sender Sender, cfg Channel
 					slog.String("target", target),
 				)
 			}
+			m.dispatchOutboundBotMentions(ctx, cfg, target, normalized.Message)
 			return nil
 		}
 		lastErr = err
@@ -583,6 +584,7 @@ func (s *managerReplySender) OpenStream(ctx context.Context, target string, opts
 		config:      s.config,
 		stream:      stream,
 		channelType: s.channelType,
+		target:      target,
 		policy:      s.manager.resolveOutboundPolicy(s.channelType),
 		send: func(ctx context.Context, msg OutboundMessage) error {
 			msg.Target = target
@@ -607,6 +609,7 @@ type managerOutboundStream struct {
 	config      ChannelConfig
 	stream      PreparedOutboundStream
 	channelType ChannelType
+	target      string
 	policy      OutboundPolicy // cached at open time; immutable after creation
 	send        func(ctx context.Context, msg OutboundMessage) error
 	reopen      func(ctx context.Context) (PreparedOutboundStream, error)
@@ -628,10 +631,16 @@ func (s *managerOutboundStream) Push(ctx context.Context, event StreamEvent) err
 	}
 
 	if event.Type == StreamEventFinal && event.Final != nil && s.send != nil {
+		var err error
 		if s.splitCount > 0 {
-			return s.pushFinalAfterSplit(ctx, event)
+			err = s.pushFinalAfterSplit(ctx, event)
+		} else {
+			err = s.pushFinalWithChunking(ctx, event)
 		}
-		return s.pushFinalWithChunking(ctx, event)
+		if err == nil {
+			s.manager.dispatchOutboundBotMentions(ctx, s.config, s.target, event.Final.Message)
+		}
+		return err
 	}
 	return s.pushPrepared(ctx, event)
 }

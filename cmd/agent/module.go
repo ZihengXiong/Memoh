@@ -8,12 +8,14 @@ import (
 
 	"github.com/memohai/memoh/internal/accounts"
 	"github.com/memohai/memoh/internal/acl"
+	"github.com/memohai/memoh/internal/agenthub"
 	audiopkg "github.com/memohai/memoh/internal/audio"
 	"github.com/memohai/memoh/internal/boot"
 	"github.com/memohai/memoh/internal/bots"
 	"github.com/memohai/memoh/internal/channel"
 	"github.com/memohai/memoh/internal/channel/adapters/local"
 	"github.com/memohai/memoh/internal/channel/adapters/weixin"
+	"github.com/memohai/memoh/internal/channel/adapters/whatsapp"
 	"github.com/memohai/memoh/internal/channel/identities"
 	"github.com/memohai/memoh/internal/compaction"
 	"github.com/memohai/memoh/internal/conversation"
@@ -57,6 +59,7 @@ func options() fx.Option {
 			memprovider.NewService,
 			provideMemoryProviderRegistry,
 			models.NewService,
+			agenthub.NewService,
 			bots.NewService,
 			accounts.NewService,
 			acl.NewService,
@@ -116,6 +119,7 @@ func options() fx.Option {
 			provideServerHandler(handlers.NewProviderOAuthHandler),
 			provideServerHandler(handlers.NewSearchProvidersHandler),
 			provideServerHandler(handlers.NewModelsHandler),
+			provideServerHandler(handlers.NewAgentHubHandler),
 			provideServerHandler(handlers.NewSettingsHandler),
 			provideServerHandler(handlers.NewToolApprovalHandler),
 			provideServerHandler(handlers.NewACLHandler),
@@ -125,6 +129,7 @@ func options() fx.Option {
 			provideServerHandler(handlers.NewChannelHandler),
 			provideServerHandler(channel.NewWebhookServerHandler),
 			provideServerHandler(weixin.NewQRServerHandler),
+			provideServerHandler(whatsapp.NewQRServerHandler),
 			provideServerHandler(provideUsersHandler),
 			provideServerHandler(handlers.NewMemoryProvidersHandler),
 			provideServerHandler(handlers.NewNetworkHandler),
@@ -153,6 +158,7 @@ func options() fx.Option {
 			startScheduleService,
 			startHeartbeatService,
 			wireResolverOutbound,
+			wireWhatsAppLifecycle,
 			startChannelManager,
 			startEmailManager,
 			startContainerReconciliation,

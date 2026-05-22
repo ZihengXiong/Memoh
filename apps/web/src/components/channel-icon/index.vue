@@ -32,6 +32,7 @@ import {
   Wechat,
   Wechatoa,
   Wecom,
+  Whatsapp,
   Matrix,
   Misskey,
 } from '@memohai/icon'
@@ -44,6 +45,7 @@ const channelIcons: Record<string, Component> = {
   slack: Slack,
   feishu: Feishu,
   wechat: Wechat,
+  whatsapp: Whatsapp,
   weixin: Wechat,
   wechatoa: Wechatoa,
   wecom: Wecom,

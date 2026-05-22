@@ -15,6 +15,7 @@ Memoh currently supports the following channels:
 - **[WeCom (WeWork)](./wecom)**: Enterprise messaging integration for WeCom workspaces.
 - **[WeChat](./weixin)**: Personal messaging via QR login.
 - **[WeChat Official Account](./wechatoa)**: Official account webhook integration for private message scenarios.
+- **[WhatsApp](./whatsapp)**: Personal/internal use via whatsmeow multi-device protocol — QR or pair code login, group chats, media support.
 - **Email**: Connect via SMTP providers, Mailgun, or Gmail OAuth (configured through Email Providers).
 - **Web**: Built-in chat interface for immediate access.
 

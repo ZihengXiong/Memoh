@@ -52,7 +52,7 @@ ARG TARGETARCH
 
 RUN apk add --no-cache wget xz
 COPY docker/toolkit/install.sh /tmp/install.sh
-RUN /tmp/install.sh /assembly/toolkit "${TARGETARCH:-amd64}"
+RUN sh /tmp/install.sh /assembly/toolkit "${TARGETARCH:-amd64}"
 
 # Assemble runtime directory
 COPY --from=bridge-builder /out/bridge /assembly/bridge

@@ -72,6 +72,7 @@ import { useRouter } from 'vue-router'
 import BotCard from './components/bot-card.vue'
 import { useQuery, useQueryCache } from '@pinia/colada'
 import { getBotsQuery, getBotsQueryKey } from '@memohai/sdk/colada'
+import { visibleBots } from '@/utils/bots'
 
 const router = useRouter()
 const searchText = ref('')
@@ -81,7 +82,7 @@ const { data: botData, status } = useQuery(getBotsQuery())
 
 const isLoading = computed(() => status.value === 'loading')
 
-const allBots = computed(() => botData.value?.items ?? [])
+const allBots = computed(() => visibleBots(botData.value?.items ?? []))
 
 const filteredBots = computed(() => {
   const keyword = searchText.value.trim().toLowerCase()

@@ -1,18 +1,18 @@
 <template>
-  <div class="flex items-center h-12 shrink-0 border-b border-border bg-background gap-1 [-webkit-app-region:drag]">
+  <div class="flex min-h-11 shrink-0 items-stretch border-b border-border bg-sidebar select-none [-webkit-app-region:drag]">
     <div
       ref="tabsContainerRef"
-      class="flex items-center flex-1 min-w-0 px-1.5 pt-1 pb-1 gap-1 overflow-x-auto overflow-y-hidden whitespace-nowrap [-webkit-app-region:no-drag]"
+      class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto overflow-y-hidden whitespace-nowrap px-1.5 py-1 [-webkit-app-region:no-drag]"
     >
       <button
         v-for="tab in tabs"
         :ref="(el) => setTabRef(tab.id, el as Element | null)"
         :key="tab.id"
         type="button"
-        class="group inline-flex items-center gap-1.5 h-8 shrink-0 rounded-md px-2.5 text-xs transition-colors max-w-[200px] [-webkit-app-region:no-drag]"
+        class="group inline-flex h-8 max-w-[190px] shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs transition-colors [-webkit-app-region:no-drag]"
         :class="tab.id === activeId
-          ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-          : 'text-muted-foreground hover:bg-sidebar-accent/40 hover:text-foreground'"
+          ? 'border-border bg-background text-foreground shadow-sm'
+          : 'border-transparent text-muted-foreground hover:bg-background/80 hover:text-foreground'"
         :title="resolveTitle(tab)"
         @click="store.setActive(tab.id)"
       >
@@ -38,10 +38,10 @@
       </button>
     </div>
 
-    <div class="flex items-center shrink-0 px-1.5 pt-2 pb-1 gap-0.5 border-l border-border">
+    <div class="flex shrink-0 items-center gap-0.5 border-l border-border px-1.5 py-1">
       <button
         type="button"
-        class="inline-flex items-center justify-center size-8 rounded-md text-muted-foreground hover:bg-sidebar-accent/40 hover:text-foreground transition-colors [-webkit-app-region:no-drag]"
+        class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/80 hover:text-foreground [-webkit-app-region:no-drag]"
         :title="t('chat.tabBarToolkit.newTerminal')"
         :aria-label="t('chat.tabBarToolkit.newTerminal')"
         @click="store.openTerminal()"
@@ -51,7 +51,7 @@
       <button
         v-if="!isLocalWorkspace"
         type="button"
-        class="inline-flex items-center justify-center size-8 rounded-md text-muted-foreground hover:bg-sidebar-accent/40 hover:text-foreground transition-colors [-webkit-app-region:no-drag]"
+        class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/80 hover:text-foreground [-webkit-app-region:no-drag]"
         :title="t('chat.tabBarToolkit.openDisplay')"
         :aria-label="t('chat.tabBarToolkit.openDisplay')"
         @click="store.openDisplay()"
@@ -62,7 +62,7 @@
         <DropdownMenuTrigger as-child>
           <button
             type="button"
-            class="inline-flex items-center justify-center size-8 rounded-md text-muted-foreground hover:bg-sidebar-accent/40 hover:text-foreground transition-colors [-webkit-app-region:no-drag]"
+            class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-background/80 hover:text-foreground [-webkit-app-region:no-drag]"
             :title="t('chat.tabBarToolkit.menu')"
             :aria-label="t('chat.tabBarToolkit.menu')"
           >

@@ -56,6 +56,7 @@ import {
 } from '@memohai/ui'
 import { getBotsQuery } from '@memohai/sdk/colada'
 import type { BotsBot } from '@memohai/sdk'
+import { visibleBots } from '@/utils/bots'
 
 const props = defineProps<{
   modelValue: string
@@ -68,7 +69,7 @@ defineEmits<{
 }>()
 
 const { data: botsData } = useQuery(getBotsQuery())
-const bots = computed<BotsBot[]>(() => botsData.value?.items ?? [])
+const bots = computed<BotsBot[]>(() => visibleBots(botsData.value?.items ?? []))
 
 const selectedBot = computed(() =>
   bots.value.find((b) => b.id === props.modelValue),

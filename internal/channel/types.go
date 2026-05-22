@@ -462,6 +462,7 @@ const (
 	ChannelTypeQQ       ChannelType = "qq"
 	ChannelTypeWecom    ChannelType = "wecom"
 	ChannelTypeWeixin   ChannelType = "weixin"
+	ChannelTypeWhatsApp ChannelType = "whatsapp"
 	ChannelTypeWeChatOA ChannelType = "wechatoa"
 	ChannelTypeLocal    ChannelType = "local"
 	ChannelTypeSlack    ChannelType = "slack"

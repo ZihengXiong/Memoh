@@ -99,7 +99,7 @@ kubectl apply -k deploy/kubernetes
 - 📦 **容器化**：每个机器人在自己的 containerd 容器里，独立盘与网——和独占一台小机器差不多。支持快照、数据导入导出与版本管理。
 - 🗂️ **持久化文件**：每个机器人有可写的 home 目录，重启、升级、迁移不丢。机器人可自由读写、整理文件；你也可在网页文件管理器里浏览、上传、下载、编辑。
 - 🧠 **记忆工程**：由 LLM 做事实抽取，混合检索（稠密 + 稀疏 + BM25），可按提供方接长期记忆，有记忆整理与会话级上下文整理。可插后端：内置（关/稀疏/稠密）、[Mem0](https://mem0.ai)、OpenViking。
-- 💬 **渠道多**：Telegram、Discord、飞书、QQ、Matrix、Misskey、钉钉、企业微信、微信、公众号、邮件（Mailgun / SMTP / Gmail OAuth），以及自带 Web 界面。
+- 💬 **渠道多**：Telegram、Discord、飞书、QQ、Matrix、Misskey、钉钉、企业微信、微信、公众号、WhatsApp（whatsmeow 扫码/配对码，支持群聊和多媒体）、邮件（Mailgun / SMTP / Gmail OAuth），以及自带 Web 界面。
 
 ### 智能体能力
 

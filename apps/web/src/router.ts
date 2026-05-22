@@ -15,9 +15,17 @@ const routes = [
       {
         name: 'home',
         path: '',
-        component: () => import('@/pages/home/index.vue'),
+        component: () => import('@/pages/agent-hub/index.vue'),
         meta: {
-          breadcrumb: i18nRef('sidebar.chat'),
+          breadcrumb: 'AgentHub',
+        },
+      },
+      {
+        name: 'agent-hub',
+        path: '/agent-hub',
+        component: () => import('@/pages/agent-hub/index.vue'),
+        meta: {
+          breadcrumb: 'AgentHub',
         },
       },
       {

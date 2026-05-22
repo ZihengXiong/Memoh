@@ -15,7 +15,7 @@
       >
         <button
           class="h-[53px] flex items-center gap-2.5 px-3.5 w-full border-b border-border text-foreground hover:bg-accent/50 transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
-          @click="router.push(backToChatRoute)"
+          @click="router.push({ name: 'agent-hub' })"
         >
           <ChevronLeft
             class="size-3 shrink-0"
@@ -60,11 +60,9 @@
 
 <script setup lang="ts">
 import { computed, inject, type Component } from 'vue'
-import { storeToRefs } from 'pinia'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ChevronLeft, Bot, Boxes, Globe, Brain, Volume2, AudioLines, Mail, ChartLine, User, Store, Info, Palette } from 'lucide-vue-next'
-import { useChatSelectionStore } from '@/store/chat-selection'
 import {
   Sidebar,
   SidebarContent,
@@ -91,17 +89,6 @@ const topInset = inject(DesktopShellKey, false)
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
-const selectionStore = useChatSelectionStore()
-const { currentBotId } = storeToRefs(selectionStore)
-
-const backToChatRoute = computed(() => {
-  const botId = (currentBotId.value ?? '').trim()
-  if (!botId) return { name: 'home' as const }
-  return {
-    name: 'chat' as const,
-    params: { botId },
-  }
-})
 
 function isItemActive(name: string): boolean {
   if (name === 'bots') {

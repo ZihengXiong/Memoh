@@ -225,6 +225,52 @@ CREATE INDEX IF NOT EXISTS idx_bot_acl_rules_bot_id ON bot_acl_rules(bot_id);
 CREATE INDEX IF NOT EXISTS idx_bot_acl_rules_channel_identity_id ON bot_acl_rules(channel_identity_id);
 CREATE INDEX IF NOT EXISTS idx_bot_acl_rules_subject_channel_type ON bot_acl_rules(subject_channel_type);
 
+CREATE TABLE IF NOT EXISTS agent_hub_rooms (
+  id TEXT PRIMARY KEY,
+  owner_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  short_name TEXT NOT NULL DEFAULT '',
+  subtitle TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT '',
+  privacy TEXT NOT NULL DEFAULT '本地群',
+  live TEXT NOT NULL DEFAULT '等待输入',
+  accent TEXT NOT NULL DEFAULT 'bg-slate-700',
+  status_class TEXT NOT NULL DEFAULT 'bg-slate-500',
+  attention INTEGER NOT NULL DEFAULT 0,
+  metadata TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_hub_rooms_owner
+  ON agent_hub_rooms(owner_user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS agent_hub_room_agents (
+  room_id TEXT NOT NULL REFERENCES agent_hub_rooms(id) ON DELETE CASCADE,
+  agent_id TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (room_id, agent_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_hub_room_agents_agent
+  ON agent_hub_room_agents(agent_id);
+
+CREATE TABLE IF NOT EXISTS agent_hub_room_messages (
+  id TEXT PRIMARY KEY,
+  room_id TEXT NOT NULL REFERENCES agent_hub_rooms(id) ON DELETE CASCADE,
+  sender_id TEXT NOT NULL DEFAULT '',
+  sender_type TEXT NOT NULL DEFAULT 'user',
+  sender_name TEXT NOT NULL DEFAULT '',
+  kind TEXT NOT NULL DEFAULT 'message',
+  title TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL,
+  metadata TEXT NOT NULL DEFAULT '{}',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_hub_room_messages_room
+  ON agent_hub_room_messages(room_id, created_at ASC);
+
 CREATE TABLE IF NOT EXISTS mcp_connections (
   id TEXT PRIMARY KEY,
   bot_id TEXT NOT NULL REFERENCES bots(id) ON DELETE CASCADE,

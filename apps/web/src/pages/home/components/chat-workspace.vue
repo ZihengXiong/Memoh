@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col flex-1 h-full min-w-0 bg-card">
+  <div class="flex flex-col flex-1 h-full min-w-0 bg-background">
     <WorkspaceTabBar />
 
     <div class="flex-1 min-h-0 relative">

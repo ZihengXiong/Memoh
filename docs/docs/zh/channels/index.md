@@ -15,6 +15,7 @@
 - **[企微 WeCom](./wecom)**：企业微信工作区。
 - **[微信](./weixin)**：个人号，扫码登录。
 - **[微信公众号](./wechatoa)**：服务号/公众号 webhook，偏私聊入站。
+- **[WhatsApp](./whatsapp)**：whatsmeow 多设备协议，扫码或配对码登录，支持群聊与多媒体，适合个人/内部使用。
 - **邮件**：SMTP、Mailgun、Gmail OAuth 等，在「邮件提供方」里配，见 [邮件](/zh/getting-started/email)。
 - **Web**：自带网页聊天。
 

@@ -98,6 +98,16 @@
       <Separator class="mt-4" />
     </div>
 
+    <div v-else-if="channelItem.meta.type === 'whatsapp'">
+      <WhatsAppQrLogin
+        :bot-id="botId"
+        :proxy="whatsappProxy"
+        :client-name="whatsappClientName"
+        @login-success="handleQrLoginSuccess"
+      />
+      <Separator class="mt-4" />
+    </div>
+
     <Separator v-else />
 
     <!-- Credentials form (dynamic from config_schema) -->
@@ -276,6 +286,7 @@ import { client } from '@memohai/sdk/client'
 import ConfirmPopover from '@/components/confirm-popover/index.vue'
 import ChannelIcon from '@/components/channel-icon/index.vue'
 import WeixinQrLogin from './weixin-qr-login.vue'
+import WhatsAppQrLogin from './whatsapp-qr-login.vue'
 import { channelTypeDisplayName } from '@/utils/channel-type-label'
 
 interface BotChannelItem {
@@ -302,6 +313,12 @@ const channelTitle = computed(() =>
 )
 const platformKeyLine = computed(() =>
   t('bots.channels.platformKey', { key: platformType.value }),
+)
+const whatsappProxy = computed(() =>
+  String(form.credentials.proxy ?? form.credentials.proxyUrl ?? form.credentials.proxy_url ?? '').trim(),
+)
+const whatsappClientName = computed(() =>
+  String(form.credentials.clientName ?? form.credentials.client_name ?? '').trim(),
 )
 const queryCache = useQueryCache()
 const { mutateAsync: upsertChannel, isLoading } = useMutation({
@@ -618,6 +635,10 @@ function supportsWebhookCallback(channelType: string, inboundMode: string): bool
 }
 
 function handleWeixinLoginSuccess() {
+  handleQrLoginSuccess()
+}
+
+function handleQrLoginSuccess() {
   queryCache.invalidateQueries({ key: ['bot-channels', botIdRef.value] })
   emit('saved')
 }
